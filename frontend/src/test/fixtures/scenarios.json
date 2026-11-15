@@ -1,0 +1,137 @@
+[
+ {
+  "created_at": "2026-01-01T00:00:00",
+  "disruptions": [
+   {
+    "duration": 15,
+    "magnitude": 1.0,
+    "ramp": 0,
+    "start": 10,
+    "target": "S1",
+    "type": "supplier_outage"
+   }
+  ],
+  "engine": "agent",
+  "horizon": 60,
+  "id": 5,
+  "name": "Agent outage long",
+  "network_id": 1,
+  "policy": {
+   "engine": "agent",
+   "expedite": true,
+   "learning": "observed",
+   "outage_signalling": "explicit",
+   "replenishment": "base_stock",
+   "rerouting": true,
+   "status_delay": 2
+  },
+  "seed": 7,
+  "warnings": []
+ },
+ {
+  "created_at": "2026-01-01T00:00:00",
+  "disruptions": [
+   {
+    "duration": 15,
+    "magnitude": 1.0,
+    "ramp": 0,
+    "start": 10,
+    "target": "S1",
+    "type": "supplier_outage"
+   }
+  ],
+  "engine": "agent",
+  "horizon": 40,
+  "id": 4,
+  "name": "Agent outage seed 8",
+  "network_id": 1,
+  "policy": {
+   "engine": "agent",
+   "expedite": true,
+   "learning": "observed",
+   "outage_signalling": "explicit",
+   "replenishment": "base_stock",
+   "rerouting": true,
+   "status_delay": 2
+  },
+  "seed": 8,
+  "warnings": []
+ },
+ {
+  "created_at": "2026-01-01T00:00:00",
+  "disruptions": [],
+  "engine": "legacy",
+  "horizon": 40,
+  "id": 3,
+  "name": "Legacy baseline",
+  "network_id": 1,
+  "policy": {
+   "engine": "legacy",
+   "rerouting": true
+  },
+  "seed": 7,
+  "warnings": [
+   {
+    "buyers": [
+     "M1"
+    ],
+    "code": "legacy_parallel_nodes",
+    "message": "legacy engine: 2 parallel supplier nodes (S1, S2) can supply M1. The legacy engine sends every order of a buyer to a single best-ranked source (ties go to the lowest node key) and ignores its capacity, so these nodes are not used together and the chain is limited by one of them. Use the agent engine for networks with parallel nodes.",
+    "nodes": [
+     "S1",
+     "S2"
+    ],
+    "tier": "supplier"
+   }
+  ]
+ },
+ {
+  "created_at": "2026-01-01T00:00:00",
+  "disruptions": [],
+  "engine": "agent",
+  "horizon": 40,
+  "id": 2,
+  "name": "Agent baseline",
+  "network_id": 1,
+  "policy": {
+   "engine": "agent",
+   "expedite": true,
+   "learning": "observed",
+   "outage_signalling": "explicit",
+   "replenishment": "base_stock",
+   "rerouting": true,
+   "status_delay": 2
+  },
+  "seed": 7,
+  "warnings": []
+ },
+ {
+  "created_at": "2026-01-01T00:00:00",
+  "disruptions": [
+   {
+    "duration": 15,
+    "magnitude": 1.0,
+    "ramp": 0,
+    "start": 10,
+    "target": "S1",
+    "type": "supplier_outage"
+   }
+  ],
+  "engine": "agent",
+  "horizon": 40,
+  "id": 1,
+  "name": "Agent outage",
+  "network_id": 1,
+  "policy": {
+   "engine": "agent",
+   "expedite": true,
+   "learning": "observed",
+   "outage_signalling": "explicit",
+   "replenishment": "base_stock",
+   "rerouting": true,
+   "status_delay": 2
+  },
+  "seed": 7,
+  "warnings": []
+ }
+]

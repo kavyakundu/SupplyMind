@@ -1,0 +1,109 @@
+# Agent decision policies (PC-10, 2026-11-16)
+
+**Status.** Implemented and tested: `backend/supplymind/engine/agent_policy.py` (objectives, configuration, allocation), `agents.py` (use in procurement, structured trace), `agent_sim.py` (per-agent resolution, validation, metrics), experiments in `backend/supplymind/policy_experiments.py` with committed results (`docs/policy_experiments_v1.0.0.json` = validation split, `docs/policy_experiments_development.json` = development split). **Agent engine only**: the legacy engine is unchanged and refuses these policy keys. **Nothing here changes any default**: a scenario that does not name `decision_policy` runs the shared (pre-PC-10) rule bit-for-bit (pinned by a test against the committed benchmark results).
+
+This document separates **implementation facts** (verified by tests), **experimental evidence** (30 matched seeds on the PC-09 benchmark, interpreted conservatively) and **hypotheses** (design intentions that the evidence does not support, or does not test).
+
+## 1. What was shared before PC-10
+| Aspect | Pre-PC-10 behaviour (policy "shared", version 1.0.0) |
+|---|---|
+| Policy object | One scenario-wide dict handed to every agent; no per-agent or per-type configuration |
+| Supplier score | `0.4·reliability + 0.2·(fastest lead ÷ lead) + 0.2·(cheapest landed cost ÷ cost) + 0.2·fill`, module constants `W_REL, W_LEAD, W_COST, W_FILL`, identical for retailers, distributors, warehouses and manufacturers |
+| Allocation | The whole order goes to the best-scored supplier; the second-best only receives what a *known* capacity limit of the first leaves over; at most 2 suppliers |
+| Ties | Broken by supplier key (alphabetical), so equal suppliers always favour the lowest key |
+| Cost | Only as the relative landed-cost term; no statement of the extra cost of using a second supplier |
+| Replenishment | Forecast base-stock (or (s,S)); `smoothing_days`, `forecast_window`, `learning` scenario-wide (the safety factor `service_level_z` is already per node) |
+| Sellers | Allocation mode by type (`fifo`/`fair_share`/`needs_first`), backlog horizon and delivery-record padding; no objective model |
+| Trace | `(day, kind, reason)` text, 1,000 entries per agent; no structured observations, beliefs, alternatives or constraints |
+| Information | Correct already: catalogue data (`Contract`: lead, lane cost, price, advertised reliability) + the buyer's own scorecards from messages; capacity known only through partial-acceptance acknowledgements |
+
+## 2. Role objectives (defaults of `decision_policy: "role"`, policy version 2.0.0)
+Each role states what it is trying to do locally, which criteria it weighs for *its own* suppliers, and its default sourcing rule. Weights are **conventions chosen from the role description before any experiment; they are not calibrated** and are the first thing to challenge.
+| Role | Local objective | Weights rel / lead / cost / fill / risk | Sourcing | Constraints used |
+|---|---|---|---|---|
+| retailer | service fulfilment first (never turn a customer away); holds little stock so lead time matters | .30 / .30 / .10 / .20 / .10 | primary + backup | storage, known supplier capacity |
+| distributor | keep stores supplied reliably at moderate cost | .30 / .20 / .20 / .20 / .10 | primary + backup | storage, known capacity |
+| warehouse | cost-efficient bulk replenishment, spread over its sources | .25 / .15 / .35 / .15 / .10 | diversified | storage, max share, known capacity |
+| manufacturer | production continuity (capacity utilisation); accepts up to +50 % landed cost for a dependable second source | .35 / .15 / .15 / .15 / .20 | diversified (`max_cost_premium` 0.5) | storage, max share, known capacity |
+| supplier | delivery reliability and capacity utilisation (promises only what it can ship, pads promises with its own record) | — (sellers do not choose suppliers) | — | own capacity and backlog horizon |
+Criteria (all from the buyer's own knowledge): `rel` believed reliability (own scorecard, or the advertised figure with `learning: advertised`), `lead` fastest believed lead ÷ lead, `cost` cheapest landed unit cost (price + lane) ÷ cost, `fill` believed acceptance ratio, `risk` = 1 − rel + 0.08·(recent consecutive failures, max 3) + 0.3·(share of late orders), **subtracted** with its weight. The `shared` profile has risk weight 0 and reproduces the old arithmetic exactly. Other profiles for experiments: `cost` (.15/.10/.60/.15/0), `reliability` (.60/.10/.10/.20/0), `risk_aware` (.30/.15/.20/.15/.20).
+
+## 3. Configuration model
+Scenario `policy` keys (all optional; unknown keys, bad enums/bounds are 422, also for batch arms):
+`decision_policy` (`shared`|`role`), `selection_profile` (`shared`|`role`|`cost`|`reliability`|`risk_aware`), `sourcing` (`single`|`primary_backup`|`diversified`), `max_share` (0.34–1), `max_suppliers` (1–10), `max_cost_premium` (0–5), `min_reliability` (0–1), `spread` (0.01–1), `weights` (custom `{rel,lead,cost,fill,risk}`, normalised), `role_overrides` (`{"retailer": {...}}`), `agent_overrides` (`{"R1": {...}}`). Per-agent overrides may set only `selection_profile, sourcing, max_share, max_suppliers, max_cost_premium, min_reliability, spread, smoothing_days, forecast_window, learning, weights`; anything describing the world's information flow (delays, signalling, rerouting) stays scenario-wide. **Precedence** (low → high): scenario keys < role defaults (`decision_policy: role`) < `role_overrides[type]` < `agent_overrides[key]`. Every agent receives its own resolved copy (`effective_policy`); the resolved objective of each agent is stored in the run (`metrics.decision_policy.agents`, `metrics.agents[k].objective`). The legacy engine refuses the keys (422) instead of silently ignoring them.
+
+**Versions and history.** `decision_policy_version` is `1.0.0` for the shared rule and `2.0.0` for any use of the new features. New snapshots carry `policy_version = {decision_policy, version, selection_profile, sourcing}` for agent scenarios; snapshots written before PC-10 have no such key and keep meaning "shared 1.0.0" (never filled in retroactively); stored scenarios, runs and traces are never rewritten. `GET /api/runs/{id}/decisions` returns a new `detail` field (null for plain decisions and older runs; new nullable column `decisions.detail`, added by `ensure_schema`). `metrics.sourcing` (Herfindahl concentration of ordered units over buyers that have a choice, primary-source switches) and `metrics.decision_policy` are new additive blocks.
+
+## 4. Supplier allocation (`agent_policy.allocate`)
+Deterministic, no optimisation. For an order of `Q` units and candidates ranked best first:
+* **single**: best supplier only, at most its known capacity; nothing is sent elsewhere.
+* **primary_backup** (the shared rule): all to the best; the second only takes what a known capacity limit leaves.
+* **diversified**: *eligible* = the best plus others with believed reliability ≥ `min_reliability`, score within `spread` of the best, landed cost ≤ best × (1 + `max_cost_premium`), among the `max_suppliers` best. Shares ∝ `score − (best − spread)`; no share above `max_share`; none above the buyer's KNOWN capacity of that supplier (water-filling); largest-remainder integer rounding.
+* **Relaxation and overflow (found on development seeds, see §7).** `max_share` and the preferences are not allowed to leave a real need unmet: units that cannot be placed within `max_share` go to eligible suppliers with known headroom (line flagged `max_share_relaxed`); units still unplaced go to suppliers set aside by *preferences* (cost premium, spread, supplier count — never by the reliability floor), up to their known capacity (line flagged `overflow`). Known capacity is never exceeded; when every known capacity is exhausted the rest is not ordered. `single` never overflows.
+* **Ties** are broken by a per-buyer hash of the supplier key (`tie_order`), not alphabetically; each buyer's choice is reproducible.
+* **Information.** Inputs are the buyer's scorecards and catalogue data only. A supplier's capacity is "known" only after an order acknowledgement said it was cut short, and only from the day that message arrives (tests: capacity unknown for the first order; known no earlier than `ack_delay` days after the supplier's partial acceptance, for delays 1 and 4). `Contract` has no capacity field; `agents.py`/`agent_policy.py` do not import the world (AST-checked).
+* **Cost of diversification.** The trace records the expected landed unit cost of the chosen allocation and its excess over the best-scored supplier alone (`extra_unit_cost_vs_best_scored`) and the expected delivery rate (Σ share × believed reliability). Measured cost is in the experiments (purchase and transport cost, profit). No per-order fixed cost exists in the model, so no such cost is claimed.
+
+## 5. Decision trace
+For every sourcing decision (`order`, `blocked`) the agent stores, **at the moment of the decision and from the values it used**: `agent`, `type`, `observations` (day, inventory position, on hand, inbound, backlog, forecast, need, storage free), `beliefs` (per supplier: reliability, fill, status, failures, rejects, late, lead estimate), `objective` (profile, weights, sourcing rule, role priorities, policy version), `constraints` (storage, max share/suppliers/premium/min reliability, known capacities), `alternatives` (every supplier — chosen, rejected, or excluded because believed down until day *d* / paused — with score parts, landed cost, lead estimate, believed reliability, known capacity, selected quantity and the reason it was not selected), `selected` (supplier, quantity, share, flags), `reason` (the replenishment rule's text) and `state_change` (position before/after, units ordered, expected delivery rate, expected landed cost, extra cost versus the best-scored supplier). Tests check that the selected quantities equal the `ORDER_PLACED` events of that day, that every supplier appears, that unchosen ones carry a reason, and that the beliefs are the scorecards' values. Other decision kinds (ship, accept, detect, switch) keep their one-line text reasons; structured traces for them are not implemented.
+
+## 6. Experiments
+**Protocol.** The seven policies (`policy_experiments.POLICIES`: shared, role, single, multi, reliability, cost, risk_aware) and the four experiments (A healthy, B 20-day outage, B-40d, F combined) were defined before any result was seen. Development seeds 2000–2029 were used to find defects and, if needed, revise definitions; validation seeds 1000–1029 (the benchmark's) were then used **once** on the frozen set (`policy_set_hash`), and everything that was run is reported. Treatment = policy, baseline = the shared policy on the same seed and disruption (PC-08 matched pairs: demand identical in every pair). Intervals are 95 % Student-t intervals of the mean paired difference (assumes roughly normal means, 30 trials; `METRICS_METHODOLOGY.md` §9). All 28 batches completed 30/30 trials (0 failed).
+
+**Validation results (seeds 1000–1029; difference = policy − shared; fill rate in percentage points).**
+| Exp | Policy | Fill rate | Operating profit | Purchase cost | Concentration (HHI) | Primary-source switches |
+|---|---|---|---|---|---|---|
+| A healthy (shared: fill 100.00 %, profit 379,939, HHI 0.964, 2.5 switches) | role | 0.00 | **−14,849** [−15,897, −13,800] (0/30 better) | **+11,892** | −0.170 | −2.2 |
+| | single | −0.05 [−0.14, +0.05] | +990 [+30, +1,951] | −1,072 | +0.001 | 0.0 |
+| | multi | 0.00 | −258 [−564, +49] | +130 | +0.015 | −0.1 |
+| | reliability | 0.00 | +47 [−21, +116] | −78 | +0.001 | +0.1 |
+| | cost | 0.00 | **+3,344** [+2,546, +4,141] (27/30) | −1,497 | +0.028 | −2.3 |
+| | risk_aware | 0.00 | **+3,169** [+2,299, +4,039] (26/30) | −1,327 | +0.027 | −2.0 |
+| B 20-day outage (shared: fill 96.57 %, lost 823, profit 363,141, detection lag 1.6 d) | role | −0.29 [−1.35, +0.78] | **−13,952** [−20,633, −7,271] | +8,527 | −0.088 | −1.6 |
+| | single | **−7.16** [−10.23, −4.09] (2/30 better) | **−42,554** | −25,229 | +0.051 | −1.8 |
+| | multi | −0.05 [−0.64, +0.54] | −1,371 [−5,117, +2,374] | +714 | +0.010 | **+2.7** |
+| | reliability | −0.05 [−0.11, +0.01] | −835 [−1,297, −372] | +462 | −0.002 | −0.7 |
+| | cost | −0.10 [−0.57, +0.38] | +2,038 [−991, +5,066] | −1,830 | +0.030 | −4.0 |
+| | risk_aware | +0.01 [−0.54, +0.55] | +922 [−2,519, +4,364] | +135 | +0.024 | +0.4 |
+| B-40d (shared: fill 85.17 %, profit 288,737) | role | −0.53 [−1.76, +0.70] | **−10,728** | +4,557 | −0.052 | +7.2 |
+| | single | **−11.67** [−13.27, −10.08] (0/30) | **−69,370** | −39,046 | +0.036 | −0.1 |
+| | multi | **−0.79** [−1.52, −0.06] | **−5,058** [−9,510, −606] | −2,299 | +0.010 | **+12.2** |
+| | reliability | −0.06 [−0.69, +0.58] | −206 [−4,341, +3,928] | +356 | −0.005 | −2.3 |
+| | cost | −0.47 [−1.41, +0.48] | +834 [−4,769, +6,437] | −4,999 | +0.024 | +1.0 |
+| | risk_aware | −0.77 [−1.79, +0.25] | −3,011 [−9,374, +3,352] | −2,730 | +0.013 | **+8.2** |
+| F combined (shared: fill 96.04 %, profit 359,856) | role | −0.16 [−1.29, +0.96] | **−13,921** | +8,059 | −0.087 | −3.6 |
+| | single | **−5.64** [−7.48, −3.81] | **−33,947** | −15,461 | +0.012 | −1.6 |
+| | multi | −0.08 [−0.65, +0.49] | −1,313 [−4,861, +2,236] | +1,124 | +0.017 | +0.6 |
+| | reliability | +0.29 [−0.14, +0.71] | +778 [−1,772, +3,327] | +1,524 | +0.003 | −0.6 |
+| | cost | +0.03 [−0.48, +0.54] | +1,284 [−1,915, +4,483] | −209 | +0.029 | **−6.1** |
+| | risk_aware | −0.08 [−0.63, +0.46] | −236 [−3,881, +3,410] | +551 | +0.031 | −2.7 |
+Detection lag was 1.6 days under every policy (paired differences ≈ 0): none of the policies changes how fast a failure is *detected* (they only differ in what is done afterwards). Recovery (single-run metric, v3): 24–26 days in B for every policy except single (single: 31 d and 5/30 trials not recovered within the horizon); treatment outcomes `recovered` 30/30 for every policy except `single` (B: 5 not recovered; B-40d: 13; F: 1).
+
+### What the evidence supports
+* **Single-source procurement is clearly worse in every disruption** (fill −5.6 to −11.7 pts, profit −34k to −69k, ≥ 28/30 pairs), with lower purchase spend only because it buys less: the benchmark rewards having a backup, as designed. In healthy operation it loses no detectable service (−0.05 pts, interval spans zero) and earns +1.0k profit [+0.03k, +1.95k] from lower purchasing.
+* **Diversified sourcing (`multi`) is not better than the shared primary-and-overflow rule** on this benchmark: no detectable service gain in B or F, a small *loss* in the 40-day outage (−0.79 pts [−1.52, −0.06], −5k profit), and markedly more primary-source switching in long outages (+12). The shared rule already overflows to the second supplier when the first's known capacity is exhausted; splitting orders adds churn without protecting service here.
+* **The role-specific objective policy buys dependability it does not need and pays for it**: in every experiment its profit is lower by 10–15k (pairs worse: A 30/30, B 25/30, F 27/30, B-40d 22/30), with purchase cost +4.6k to +11.9k, and no detectable service gain (all fill-rate intervals contain zero). The manufacturer role accepts a +50 % landed-cost premium for a second source (S2 is about 27 % dearer) and the warehouse/manufacturer split their orders: concentration is lower (HHI −0.05 to −0.17) and primary-source switching lower in three of four experiments (higher in B-40d): the diversification *is* real and it *costs money*.
+* **Cost-focused selection saves money in healthy operation** (+3.3k profit, 27/30 pairs, no service change) and is statistically indistinguishable from the shared rule in disruptions (profit and fill intervals contain zero; fewer primary-source switches in B and F: steadier decisions). **Risk-aware selection** (with diversification) behaves like it: +3.2k in healthy operation, no distinguishable service or profit effect in disruptions. **Reliability-focused selection** is within ±0.3 pts of the shared rule in every experiment, with one small detectable profit loss in B (−0.8k [−1.3k, −0.4k]) and none elsewhere (the benchmark's primary supplier is both the most reliable and the cheapest, so weighting reliability changes few decisions).
+* **No policy detectably improves service in a disruption**; the largest positive fill-rate point estimate is +0.29 pts (reliability, F) with an interval spanning zero. This benchmark offers little room: the shared rule already reroutes after detection (lag 1.6 d), and the alternatives are small (25 % and 15 % of demand).
+### What it does not support (hypotheses, not findings)
+That role-specific weights are *good* weights (they are conventions); that diversification helps when several comparable suppliers exist (the benchmark has at most two per buyer and one of them is dearer, slower and smaller: PC-11/PC-43 need a benchmark with comparable suppliers); that cost-focused or risk-aware selection are safe in all disruption types (4 experiments, one network, one detection mechanism); any claim about real supply chains. A policy is not "better" because one column improves: `cost` raises concentration and `role` lowers profit; the table is the result.
+
+## 7. Development history (disclosed)
+Three development runs on seeds 2000–2029 preceded the validation run (files kept: `policy_experiments_development.run1-superseded.json`, `...run2-superseded.json`, final `policy_experiments_development.json`). They exposed two **defects of the first implementation**, fixed before freezing, each by a general rule rather than a parameter change:
+1. *`max_share` caused under-ordering* (run 1): with a small second supplier a 70 % cap left ~5 % of every order unplaced and the buffers drained (diversified policies lost 1.5–3 pts of service). Fix: relaxation of the cap when the others cannot take the rest.
+2. *Preferences left needs unmet* (run 2): the cost-premium rule excluded the only other supplier, so orders beyond the best supplier's known capacity were not placed at all, whereas the shared rule overflows to the second supplier. Fix: overflow to preference-excluded (but reliable) suppliers.
+One design value was also set after seeing a development observation: the manufacturer role's `max_cost_premium` 0.5 (instead of the global 0.25, which excluded S2 by 1.7 points of landed cost); it is stated in the role description above and its measured cost is the +8–12k purchase cost in the table. No parameter was changed after the validation run, and no result file was discarded.
+
+## 8. Limitations
+Agent engine only; one network and two disruption families per experiment; 30 trials (wide intervals; effects below ~1 point of fill rate cannot be resolved); the weights, `spread`, `min_reliability`, premium and share limits are conventions and untuned; only sourcing and supplier choice are policy-driven — replenishment sizing, seller allocation and logistics decisions are unchanged and the supplier role's objective has no new behaviour; the structured trace covers sourcing decisions only; suppliers cannot be penalised for rejected orders beyond the scorecards; no multi-component BOM; costs of diversification beyond price and lane cost (contracts, minimum volumes, administration) are not modelled; learning rules are unchanged (PC-12).
+
+## 9. Remaining work
+* **PC-10 (rest):** per-agent replenishment and forecasting policies (service targets, safety stock) as objectives; structured traces for allocation and detection decisions; a UI to configure and read policies (nothing in the frontend changed); calibration of role weights against a documented rationale; defaults decision (whether `role` should ever become the default) — **not** supported by the current evidence.
+* **PC-11:** a benchmark with several comparable suppliers per tier (PC-43), then re-test diversification there.
+* **PC-12:** validate and, if needed, fix supplier learning (trust updates, forgetting) against the same benchmark; `observed` vs `advertised` on profit with intervals.
+
+## 10. Update 2026-11-16 (PC-48): diversification re-tested on benchmark v1.1.0
+On the harsher multi-supplier benchmark (`MULTI_SUPPLIER_BENCHMARK_V1_1.md`, validation seeds 6000–6029, Holm-corrected) the **diversified, risk-aware and role-objective** configurations beat the shared default on fill rate (+4.0…+7.6 points) and operating profit (+19k…+51k) in every constrained experiment, at a purchase-cost premium (+4 %) and +14 % average stock; single-source loses 12–20 points; primary-backup and reliability-focused are not distinguishable from shared; cost-focused earns more profit (+13k…+26k) but loses service. The diversified family sits at the 100 % fill ceiling, so their mutual ranking and the size of the gain are limited by the benchmark. No policy algorithm was changed in PC-48/PC-49 (`engine/agent_policy.py` untouched), the default `shared` rule is unchanged, and PC-12 is not implemented.
+
+## 11. Update 2026-11-18 (PC-12 Stage A): the existing learning rule validated on fresh seeds
+The supplier-learning rule (observed reliability, acceptance and lead with forgetting; `learning: observed`) was NOT changed. On fresh seeds 15000-15029 (frozen benchmark v1.2.0, experiment G, 540 runs) it was non-inferior to, and better than, the existing `advertised` mode for the default `shared` policy on both service and profit (`METRICS_METHODOLOGY.md` §17). It is not shown for other policies (diversified earns 1.7 % less profit under observed learning), disrupted conditions or other networks, and the advertised comparator still uses observed gating and capacity hints. Two opt-in constructor arguments of `AgentSimulation` (`learned_lead`, `learning_diagnostics`) support the study; defaults reproduce the previous behaviour exactly and the policy keys and API output are unchanged.

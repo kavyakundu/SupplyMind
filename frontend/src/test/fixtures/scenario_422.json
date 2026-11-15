@@ -1,0 +1,7 @@
+{
+ "detail": {
+  "errors": [
+   "policy.engine must be one of ['agent', 'legacy'], got 'quantum'"
+  ]
+ }
+}

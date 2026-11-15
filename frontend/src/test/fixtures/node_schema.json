@@ -1,0 +1,72 @@
+{
+ "advertised_reliability": {
+  "default": null,
+  "maximum": 1,
+  "minimum": 0
+ },
+ "bom_ratio": {
+  "default": 1.0,
+  "exclusiveMinimum": 0,
+  "maximum": 100
+ },
+ "capacity": {
+  "default": 1000,
+  "maximum": 10000000,
+  "minimum": 0
+ },
+ "demand_mean": {
+  "default": 0.0,
+  "maximum": 100000,
+  "minimum": 0
+ },
+ "holding_cost": {
+  "default": 0.1,
+  "maximum": 1000000,
+  "minimum": 0
+ },
+ "initial_inventory": {
+  "default": 0,
+  "maximum": 10000000,
+  "minimum": 0
+ },
+ "order_up_to": {
+  "default": 0,
+  "maximum": 10000000,
+  "minimum": 0
+ },
+ "reliability": {
+  "default": 1.0,
+  "maximum": 1,
+  "minimum": 0
+ },
+ "reorder_point": {
+  "default": 0,
+  "maximum": 10000000,
+  "minimum": 0
+ },
+ "service_level_z": {
+  "default": 1.65,
+  "maximum": 4,
+  "minimum": 0
+ },
+ "stockout_penalty": {
+  "default": 5.0,
+  "maximum": 1000000,
+  "minimum": 0
+ },
+ "storage_capacity": {
+  "default": 0,
+  "maximum": 10000000,
+  "minimum": 0
+ },
+ "unit_cost": {
+  "default": 0.0,
+  "maximum": 1000000,
+  "minimum": 0
+ },
+ "unit_price": {
+  "default": 0.0,
+  "maximum": 1000000,
+  "minimum": 0
+ }
+}

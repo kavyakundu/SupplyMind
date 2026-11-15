@@ -1,0 +1,138 @@
+{
+ "cancelled": {
+  "attempts": 0,
+  "cancel_requested": true,
+  "created_at": "2026-01-01T00:00:00",
+  "engine": "agent",
+  "error": {
+   "code": "cancelled",
+   "message": "cancelled before it started"
+  },
+  "finished_at": "2026-01-01T00:00:00",
+  "horizon": 20,
+  "id": 3,
+  "network_hash": "54d64a2db9735100b32deb9fe189ea20",
+  "network_id": 1,
+  "network_name": "Four-tier consumer goods chain",
+  "progress": {
+   "day": 0,
+   "fraction": 0.0,
+   "total": 20
+  },
+  "retry_of": null,
+  "run_id": null,
+  "scenario_id": 9,
+  "scenario_name": "job cancelled",
+  "seed": 23,
+  "started_at": null,
+  "status": "cancelled",
+  "work": 180
+ },
+ "completed": {
+  "attempts": 1,
+  "cancel_requested": false,
+  "created_at": "2026-01-01T00:00:00",
+  "engine": "agent",
+  "error": null,
+  "finished_at": "2026-01-01T00:00:00",
+  "horizon": 20,
+  "id": 1,
+  "network_hash": "54d64a2db9735100b32deb9fe189ea20",
+  "network_id": 1,
+  "network_name": "Four-tier consumer goods chain",
+  "progress": {
+   "day": 20,
+   "fraction": 1.0,
+   "total": 20
+  },
+  "retry_of": null,
+  "run_id": 7,
+  "scenario_id": 7,
+  "scenario_name": "job completed",
+  "seed": 21,
+  "started_at": "2026-01-01T00:00:00",
+  "status": "completed",
+  "work": 180
+ },
+ "failed": {
+  "attempts": 1,
+  "cancel_requested": false,
+  "created_at": "2026-01-01T00:00:00",
+  "engine": "agent",
+  "error": {
+   "code": "interrupted",
+   "message": "the server stopped while this job was running; retry it"
+  },
+  "finished_at": "2026-01-01T00:00:00",
+  "horizon": 20,
+  "id": 2,
+  "network_hash": "54d64a2db9735100b32deb9fe189ea20",
+  "network_id": 1,
+  "network_name": "Four-tier consumer goods chain",
+  "progress": {
+   "day": 0,
+   "fraction": 0.0,
+   "total": 20
+  },
+  "retry_of": null,
+  "run_id": null,
+  "scenario_id": 8,
+  "scenario_name": "job failed",
+  "seed": 22,
+  "started_at": "2026-01-01T00:00:00",
+  "status": "failed",
+  "work": 180
+ },
+ "queued": {
+  "attempts": 0,
+  "cancel_requested": false,
+  "created_at": "2026-01-01T00:00:00",
+  "engine": "agent",
+  "error": null,
+  "finished_at": null,
+  "horizon": 20,
+  "id": 5,
+  "network_hash": "54d64a2db9735100b32deb9fe189ea20",
+  "network_id": 1,
+  "network_name": "Four-tier consumer goods chain",
+  "progress": {
+   "day": 0,
+   "fraction": 0.0,
+   "total": 20
+  },
+  "retry_of": null,
+  "run_id": null,
+  "scenario_id": 11,
+  "scenario_name": "job queued",
+  "seed": 25,
+  "started_at": null,
+  "status": "queued",
+  "work": 180
+ },
+ "running": {
+  "attempts": 1,
+  "cancel_requested": false,
+  "created_at": "2026-01-01T00:00:00",
+  "engine": "agent",
+  "error": null,
+  "finished_at": null,
+  "horizon": 20,
+  "id": 4,
+  "network_hash": "54d64a2db9735100b32deb9fe189ea20",
+  "network_id": 1,
+  "network_name": "Four-tier consumer goods chain",
+  "progress": {
+   "day": 0,
+   "fraction": 0.0,
+   "total": 20
+  },
+  "retry_of": null,
+  "run_id": null,
+  "scenario_id": 10,
+  "scenario_name": "job running",
+  "seed": 24,
+  "started_at": "2026-01-01T00:00:00",
+  "status": "running",
+  "work": 180
+ }
+}

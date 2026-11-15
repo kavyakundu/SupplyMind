@@ -1,0 +1,482 @@
+[
+ {
+  "day": 0,
+  "node": "R1",
+  "qty": 25.0,
+  "reason": "base-stock: position 46 < target 66 (forecast 18.0/d, sigma 4.2, lead 2.0d); order f + gap/3; sources [D1=0.94[rel 0.85, lead 2.0, fill 1.00]] -> D1",
+  "target": "D1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 0,
+  "node": "R2",
+  "qty": 27.0,
+  "reason": "base-stock: position 40 < target 66 (forecast 18.0/d, sigma 4.2, lead 2.0d); order f + gap/3; sources [D1=0.94[rel 0.85, lead 2.0, fill 1.00]] -> D1",
+  "target": "D1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 0,
+  "node": "R3",
+  "qty": 23.0,
+  "reason": "base-stock: position 53 < target 66 (forecast 18.0/d, sigma 4.2, lead 2.0d); order f + gap/3; sources [D2=0.94[rel 0.85, lead 2.0, fill 1.00]] -> D2",
+  "target": "D2",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 0,
+  "node": "R4",
+  "qty": 27.0,
+  "reason": "base-stock: position 40 < target 66 (forecast 18.0/d, sigma 4.2, lead 2.0d); order f + gap/3; sources [D2=0.94[rel 0.85, lead 2.0, fill 1.00]] -> D2",
+  "target": "D2",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 0,
+  "node": "M1",
+  "qty": 300.0,
+  "reason": "(s,S): position 300 <= s=300; order up to S=600; sources [S1=0.94[rel 0.85, lead 4.0, fill 1.00], S2=0.84[rel 0.85, lead 6.0, fill 1.00]] -> S1",
+  "target": "S1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 1,
+  "node": "R1",
+  "qty": 23.0,
+  "reason": "base-stock: position 53 < target 66 (forecast 18.0/d, sigma 4.2, lead 2.0d); order f + gap/3; sources [D1=0.94[rel 0.85, lead 2.0, fill 1.00]] -> D1",
+  "target": "D1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 1,
+  "node": "R2",
+  "qty": 23.0,
+  "reason": "base-stock: position 54 < target 66 (forecast 18.0/d, sigma 4.2, lead 2.0d); order f + gap/3; sources [D1=0.94[rel 0.85, lead 2.0, fill 1.00]] -> D1",
+  "target": "D1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 1,
+  "node": "R3",
+  "qty": 21.0,
+  "reason": "base-stock: position 59 < target 66 (forecast 18.0/d, sigma 4.2, lead 2.0d); order f + gap/3; sources [D2=0.94[rel 0.85, lead 2.0, fill 1.00]] -> D2",
+  "target": "D2",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 1,
+  "node": "R4",
+  "qty": 24.0,
+  "reason": "base-stock: position 50 < target 66 (forecast 18.0/d, sigma 4.2, lead 2.0d); order f + gap/3; sources [D2=0.94[rel 0.85, lead 2.0, fill 1.00]] -> D2",
+  "target": "D2",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 1,
+  "node": "D1",
+  "qty": 25.0,
+  "reason": "order R1-0-1: asked 25, accepted 25 (ok); promised delivery day 2",
+  "target": "R1",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 1,
+  "node": "D1",
+  "qty": 27.0,
+  "reason": "order R2-0-1: asked 27, accepted 27 (ok); promised delivery day 2",
+  "target": "R2",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 1,
+  "node": "D1",
+  "qty": 152.0,
+  "reason": "(s,S): position 98 <= s=100; order up to S=250; sources [W1=0.94[rel 0.85, lead 3.0, fill 1.00]] -> W1",
+  "target": "W1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 1,
+  "node": "D2",
+  "qty": 23.0,
+  "reason": "order R3-0-1: asked 23, accepted 23 (ok); promised delivery day 2",
+  "target": "R3",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 1,
+  "node": "D2",
+  "qty": 27.0,
+  "reason": "order R4-0-1: asked 27, accepted 27 (ok); promised delivery day 2",
+  "target": "R4",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 1,
+  "node": "D2",
+  "qty": 150.0,
+  "reason": "(s,S): position 100 <= s=100; order up to S=250; sources [W1=0.94[rel 0.85, lead 3.0, fill 1.00]] -> W1",
+  "target": "W1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 1,
+  "node": "S1",
+  "qty": 300.0,
+  "reason": "order M1-0-1: asked 300, accepted 300 (ok); promised delivery day 5",
+  "target": "M1",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 1,
+  "node": "D1",
+  "qty": 25.0,
+  "reason": "25 units D1->R1: standard, ETA day 2 (lane lead 1d, delay +0d)",
+  "target": "R1",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 1,
+  "node": "D1",
+  "qty": 27.0,
+  "reason": "27 units D1->R2: standard, ETA day 2 (lane lead 1d, delay +0d)",
+  "target": "R2",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 1,
+  "node": "D2",
+  "qty": 23.0,
+  "reason": "23 units D2->R3: standard, ETA day 2 (lane lead 1d, delay +0d)",
+  "target": "R3",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 1,
+  "node": "D2",
+  "qty": 27.0,
+  "reason": "27 units D2->R4: standard, ETA day 2 (lane lead 1d, delay +0d)",
+  "target": "R4",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 1,
+  "node": "S1",
+  "qty": 200.0,
+  "reason": "200 units S1->M1: standard, ETA day 4 (lane lead 3d, delay +0d)",
+  "target": "M1",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 2,
+  "node": "R1",
+  "qty": 25.0,
+  "reason": "25 units arrived from D1",
+  "target": "D1",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 2,
+  "node": "R1",
+  "qty": 18.0,
+  "reason": "base-stock: position 57 < target 57 (forecast 17.0/d, sigma 2.2, lead 2.0d); order f + gap/3; sources [D1=0.95[rel 0.88, lead 2.0, fill 1.00]] -> D1",
+  "target": "D1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 2,
+  "node": "R2",
+  "qty": 27.0,
+  "reason": "27 units arrived from D1",
+  "target": "D1",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 2,
+  "node": "R3",
+  "qty": 23.0,
+  "reason": "23 units arrived from D2",
+  "target": "D2",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 2,
+  "node": "R4",
+  "qty": 27.0,
+  "reason": "27 units arrived from D2",
+  "target": "D2",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 2,
+  "node": "D1",
+  "qty": 23.0,
+  "reason": "order R1-1-2: asked 23, accepted 23 (ok); promised delivery day 3",
+  "target": "R1",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 2,
+  "node": "D1",
+  "qty": 23.0,
+  "reason": "order R2-1-2: asked 23, accepted 23 (ok); promised delivery day 3",
+  "target": "R2",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 2,
+  "node": "D2",
+  "qty": 21.0,
+  "reason": "order R3-1-2: asked 21, accepted 21 (ok); promised delivery day 3",
+  "target": "R3",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 2,
+  "node": "D2",
+  "qty": 24.0,
+  "reason": "order R4-1-2: asked 24, accepted 24 (ok); promised delivery day 3",
+  "target": "R4",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 2,
+  "node": "W1",
+  "qty": 152.0,
+  "reason": "order D1-1-1: asked 152, accepted 152 (ok); promised delivery day 4",
+  "target": "D1",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 2,
+  "node": "W1",
+  "qty": 150.0,
+  "reason": "order D2-1-1: asked 150, accepted 150 (ok); promised delivery day 4",
+  "target": "D2",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 2,
+  "node": "W1",
+  "qty": 452.0,
+  "reason": "(s,S): position 98 <= s=250; order up to S=550; sources [M1=0.94[rel 0.85, lead 3.0, fill 1.00]] -> M1",
+  "target": "M1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 2,
+  "node": "D1",
+  "qty": 23.0,
+  "reason": "23 units D1->R1: standard, ETA day 3 (lane lead 1d, delay +0d)",
+  "target": "R1",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 2,
+  "node": "D1",
+  "qty": 23.0,
+  "reason": "23 units D1->R2: standard, ETA day 3 (lane lead 1d, delay +0d)",
+  "target": "R2",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 2,
+  "node": "D2",
+  "qty": 21.0,
+  "reason": "21 units D2->R3: standard, ETA day 3 (lane lead 1d, delay +0d)",
+  "target": "R3",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 2,
+  "node": "D2",
+  "qty": 24.0,
+  "reason": "24 units D2->R4: standard, ETA day 3 (lane lead 1d, delay +0d)",
+  "target": "R4",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 2,
+  "node": "S1",
+  "qty": 100.0,
+  "reason": "100 units S1->M1: standard, ETA day 5 (lane lead 3d, delay +0d)",
+  "target": "M1",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 2,
+  "node": "W1",
+  "qty": 151.0,
+  "reason": "151 units W1->D1: standard, ETA day 4 (lane lead 2d, delay +0d)",
+  "target": "D1",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 2,
+  "node": "W1",
+  "qty": 149.0,
+  "reason": "149 units W1->D2: standard, ETA day 4 (lane lead 2d, delay +0d)",
+  "target": "D2",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 3,
+  "node": "R1",
+  "qty": 23.0,
+  "reason": "23 units arrived from D1",
+  "target": "D1",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 3,
+  "node": "R2",
+  "qty": 23.0,
+  "reason": "23 units arrived from D1",
+  "target": "D1",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 3,
+  "node": "R2",
+  "qty": 22.0,
+  "reason": "base-stock: position 44 < target 60 (forecast 16.5/d, sigma 3.5, lead 2.0d); order f + gap/3; sources [D1=0.96[rel 0.90, lead 2.0, fill 1.00]] -> D1",
+  "target": "D1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 3,
+  "node": "R3",
+  "qty": 21.0,
+  "reason": "21 units arrived from D2",
+  "target": "D2",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 3,
+  "node": "R3",
+  "qty": 27.0,
+  "reason": "base-stock: position 38 < target 69 (forecast 16.5/d, sigma 6.7, lead 2.0d); order f + gap/3; sources [D2=0.96[rel 0.90, lead 2.0, fill 1.00]] -> D2",
+  "target": "D2",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 3,
+  "node": "R4",
+  "qty": 24.0,
+  "reason": "24 units arrived from D2",
+  "target": "D2",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 3,
+  "node": "R4",
+  "qty": 21.0,
+  "reason": "base-stock: position 45 < target 58 (forecast 16.5/d, sigma 2.9, lead 2.0d); order f + gap/3; sources [D2=0.96[rel 0.90, lead 2.0, fill 1.00]] -> D2",
+  "target": "D2",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 3,
+  "node": "D1",
+  "qty": 18.0,
+  "reason": "order R1-2-3: asked 18, accepted 18 (ok); promised delivery day 4",
+  "target": "R1",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 3,
+  "node": "D1",
+  "qty": 45.0,
+  "reason": "base-stock: position 186 < target 204 (forecast 38.7/d, sigma 14.8, lead 3.0d); order f + gap/3; sources [W1=0.94[rel 0.85, lead 3.0, fill 1.00]] -> W1",
+  "target": "W1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 3,
+  "node": "M1",
+  "qty": 452.0,
+  "reason": "order W1-2-1: asked 452, accepted 452 (ok); promised delivery day 11",
+  "target": "W1",
+  "type": "ORDER_ACCEPTED"
+ },
+ {
+  "day": 3,
+  "node": "M1",
+  "qty": 452.0,
+  "reason": "(s,S): position 148 <= s=300; order up to S=600; sources [S1=0.94[rel 0.85, lead 4.0, fill 1.00], S2=0.84[rel 0.85, lead 6.0, fill 1.00]] -> S1",
+  "target": "S1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 3,
+  "node": "D1",
+  "qty": 18.0,
+  "reason": "18 units D1->R1: standard, ETA day 4 (lane lead 1d, delay +0d)",
+  "target": "R1",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 3,
+  "node": "M1",
+  "qty": 150.0,
+  "reason": "150 units M1->W1: standard, ETA day 5 (lane lead 2d, delay +0d)",
+  "target": "W1",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 3,
+  "node": "W1",
+  "qty": 1.0,
+  "reason": "1 units W1->D1: expedite, ETA day 4 (lane lead 2d, delay +0d)",
+  "target": "D1",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 3,
+  "node": "W1",
+  "qty": 1.0,
+  "reason": "standard ETA 5 misses promised day 4; expedite ETA 4",
+  "target": "D1",
+  "type": "EXPEDITED"
+ },
+ {
+  "day": 3,
+  "node": "W1",
+  "qty": 1.0,
+  "reason": "1 units W1->D2: expedite, ETA day 4 (lane lead 2d, delay +0d)",
+  "target": "D2",
+  "type": "SHIPMENT_SENT"
+ },
+ {
+  "day": 3,
+  "node": "W1",
+  "qty": 1.0,
+  "reason": "standard ETA 5 misses promised day 4; expedite ETA 4",
+  "target": "D2",
+  "type": "EXPEDITED"
+ },
+ {
+  "day": 4,
+  "node": "R1",
+  "qty": 18.0,
+  "reason": "18 units arrived from D1",
+  "target": "D1",
+  "type": "SHIPMENT_RECEIVED"
+ },
+ {
+  "day": 4,
+  "node": "R1",
+  "qty": 21.0,
+  "reason": "base-stock: position 44 < target 56 (forecast 16.4/d, sigma 2.4, lead 2.0d); order f + gap/3; sources [D1=0.96[rel 0.91, lead 2.0, fill 1.00]] -> D1",
+  "target": "D1",
+  "type": "ORDER_PLACED"
+ },
+ {
+  "day": 4,
+  "node": "R2",
+  "qty": 17.0,
+  "reason": "base-stock: position 54 < target 57 (forecast 15.6/d, sigma 3.6, lead 2.0d); order f + gap/3; sources [D1=0.96[rel 0.90, lead 2.0, fill 1.00]] -> D1",
+  "target": "D1",
+  "type": "ORDER_PLACED"
+ }
+]

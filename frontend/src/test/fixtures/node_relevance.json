@@ -1,0 +1,50 @@
+{
+ "distributor": {
+  "advertised_reliability": "agent",
+  "capacity": "both",
+  "holding_cost": "both",
+  "initial_inventory": "both",
+  "order_up_to": "both",
+  "reorder_point": "both",
+  "service_level_z": "agent",
+  "storage_capacity": "agent"
+ },
+ "manufacturer": {
+  "advertised_reliability": "agent",
+  "bom_ratio": "both",
+  "capacity": "both",
+  "holding_cost": "both",
+  "initial_inventory": "both",
+  "order_up_to": "both",
+  "reorder_point": "both",
+  "service_level_z": "agent",
+  "storage_capacity": "agent"
+ },
+ "retailer": {
+  "demand_mean": "both",
+  "holding_cost": "both",
+  "initial_inventory": "both",
+  "order_up_to": "legacy",
+  "reorder_point": "legacy",
+  "service_level_z": "agent",
+  "stockout_penalty": "both",
+  "storage_capacity": "agent",
+  "unit_price": "both"
+ },
+ "supplier": {
+  "advertised_reliability": "agent",
+  "capacity": "both",
+  "reliability": "both",
+  "unit_cost": "both"
+ },
+ "warehouse": {
+  "advertised_reliability": "agent",
+  "capacity": "both",
+  "holding_cost": "both",
+  "initial_inventory": "both",
+  "order_up_to": "both",
+  "reorder_point": "both",
+  "service_level_z": "agent",
+  "storage_capacity": "agent"
+ }
+}

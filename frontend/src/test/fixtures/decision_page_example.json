@@ -1,0 +1,279 @@
+{
+ "items": [
+  {
+   "agent": "M1",
+   "day": 0,
+   "detail": {
+    "agent": "M1",
+    "alternatives": [
+     {
+      "believed_reliability": 0.85,
+      "known_capacity": null,
+      "landed_cost": 10.5,
+      "lead_estimate": 4,
+      "parts": {
+       "cost": 1.0,
+       "fill": 1.0,
+       "lead": 1.0,
+       "rel": 0.85,
+       "risk": 0.15
+      },
+      "qty": 300,
+      "rejected_because": null,
+      "score": 0.94,
+      "selected": true,
+      "supplier": "S1"
+     },
+     {
+      "believed_reliability": 0.85,
+      "known_capacity": null,
+      "landed_cost": 12.8,
+      "lead_estimate": 6,
+      "parts": {
+       "cost": 0.82,
+       "fill": 1.0,
+       "lead": 0.667,
+       "rel": 0.85,
+       "risk": 0.15
+      },
+      "qty": 0,
+      "rejected_because": "backup not needed: the best supplier takes the whole order",
+      "score": 0.837,
+      "selected": false,
+      "supplier": "S2"
+     }
+    ],
+    "beliefs": {
+     "S1": {
+      "fails": 0,
+      "fill": 1.0,
+      "late": 0,
+      "lead_estimate": 4,
+      "rejects": 0,
+      "reliability": 0.85,
+      "status": "up"
+     },
+     "S2": {
+      "fails": 0,
+      "fill": 1.0,
+      "late": 0,
+      "lead_estimate": 6,
+      "rejects": 0,
+      "reliability": 0.85,
+      "status": "up"
+     }
+    },
+    "constraints": {
+     "known_capacity": {},
+     "max_cost_premium": null,
+     "max_share": null,
+     "max_suppliers": null,
+     "min_reliability": null,
+     "storage_free": 1200
+    },
+    "decision": "source",
+    "objective": {
+     "policy_version": "1.0.0",
+     "priorities": [
+      "supply risk",
+      "supplier reliability",
+      "capacity utilisation",
+      "lead-time risk",
+      "purchase cost"
+     ],
+     "profile": "shared",
+     "sourcing": "primary_backup",
+     "weights": {
+      "cost": 0.2,
+      "fill": 0.2,
+      "lead": 0.2,
+      "rel": 0.4,
+      "risk": 0.0
+     }
+    },
+    "observations": {
+     "backlog": 0,
+     "day": 0,
+     "forecast_per_day": 1.0,
+     "inbound": 0,
+     "need_units": 300,
+     "on_hand": 300,
+     "position": 300.0,
+     "storage_free": 1200
+    },
+    "reason": "(s,S): position 300 <= s=300; order up to S=600",
+    "selected": [
+     {
+      "qty": 300,
+      "share": 1.0,
+      "supplier": "S1"
+     }
+    ],
+    "state_change": {
+     "expected_delivery_rate": 0.85,
+     "expected_landed_unit_cost": 10.5,
+     "extra_unit_cost_vs_best_scored": 0.0,
+     "position_after": 600.0,
+     "position_before": 300.0,
+     "units_ordered": 300
+    },
+    "type": "manufacturer"
+   },
+   "kind": "order",
+   "reason": "300 from S1: (s,S): position 300 <= s=300; order up to S=600"
+  },
+  {
+   "agent": "M1",
+   "day": 3,
+   "detail": {
+    "agent": "M1",
+    "alternatives": [
+     {
+      "believed_reliability": 0.85,
+      "known_capacity": null,
+      "landed_cost": 10.5,
+      "lead_estimate": 4,
+      "parts": {
+       "cost": 1.0,
+       "fill": 1.0,
+       "lead": 1.0,
+       "rel": 0.85,
+       "risk": 0.15
+      },
+      "qty": 452,
+      "rejected_because": null,
+      "score": 0.94,
+      "selected": true,
+      "supplier": "S1"
+     },
+     {
+      "believed_reliability": 0.85,
+      "known_capacity": null,
+      "landed_cost": 12.8,
+      "lead_estimate": 6,
+      "parts": {
+       "cost": 0.82,
+       "fill": 1.0,
+       "lead": 0.667,
+       "rel": 0.85,
+       "risk": 0.15
+      },
+      "qty": 0,
+      "rejected_because": "backup not needed: the best supplier takes the whole order",
+      "score": 0.837,
+      "selected": false,
+      "supplier": "S2"
+     }
+    ],
+    "beliefs": {
+     "S1": {
+      "fails": 0,
+      "fill": 1.0,
+      "late": 0,
+      "lead_estimate": 4,
+      "rejects": 0,
+      "reliability": 0.85,
+      "status": "up"
+     },
+     "S2": {
+      "fails": 0,
+      "fill": 1.0,
+      "late": 0,
+      "lead_estimate": 6,
+      "rejects": 0,
+      "reliability": 0.85,
+      "status": "up"
+     }
+    },
+    "constraints": {
+     "known_capacity": {},
+     "max_cost_premium": null,
+     "max_share": null,
+     "max_suppliers": null,
+     "min_reliability": null,
+     "storage_free": 900
+    },
+    "decision": "source",
+    "objective": {
+     "policy_version": "1.0.0",
+     "priorities": [
+      "supply risk",
+      "supplier reliability",
+      "capacity utilisation",
+      "lead-time risk",
+      "purchase cost"
+     ],
+     "profile": "shared",
+     "sourcing": "primary_backup",
+     "weights": {
+      "cost": 0.2,
+      "fill": 0.2,
+      "lead": 0.2,
+      "rel": 0.4,
+      "risk": 0.0
+     }
+    },
+    "observations": {
+     "backlog": 452,
+     "day": 3,
+     "forecast_per_day": 452.0,
+     "inbound": 300,
+     "need_units": 452,
+     "on_hand": 300,
+     "position": 148.0,
+     "storage_free": 900
+    },
+    "reason": "(s,S): position 148 <= s=300; order up to S=600",
+    "selected": [
+     {
+      "qty": 452,
+      "share": 1.0,
+      "supplier": "S1"
+     }
+    ],
+    "state_change": {
+     "expected_delivery_rate": 0.85,
+     "expected_landed_unit_cost": 10.5,
+     "extra_unit_cost_vs_best_scored": 0.0,
+     "position_after": 600.0,
+     "position_before": 148.0,
+     "units_ordered": 452
+    },
+    "type": "manufacturer"
+   },
+   "kind": "order",
+   "reason": "452 from S1: (s,S): position 148 <= s=300; order up to S=600"
+  },
+  {
+   "agent": "M1",
+   "day": 3,
+   "detail": null,
+   "kind": "order_accepted",
+   "reason": "order W1-2-1: asked 452, accepted 452 (ok); promised delivery day 11"
+  },
+  {
+   "agent": "M1",
+   "day": 3,
+   "detail": null,
+   "kind": "ship",
+   "reason": "shipped 150/452 of W1-2-1 to W1 (allocation=fifo, budget 150)"
+  },
+  {
+   "agent": "M1",
+   "day": 4,
+   "detail": null,
+   "kind": "produce",
+   "reason": "150 units"
+  }
+ ],
+ "kinds": {
+  "detected_outage": 2,
+  "order": 23,
+  "order_accepted": 24,
+  "produce": 21,
+  "ship": 31,
+  "supplier_back": 1,
+  "switch": 1
+ },
+ "total": 103
+}

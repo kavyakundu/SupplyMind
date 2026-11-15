@@ -1,0 +1,97 @@
+{
+ "can_save": false,
+ "can_save_draft": false,
+ "issues": [
+  {
+   "code": "invalid_field",
+   "field": "capacity",
+   "lane": null,
+   "message": "node 'S1': capacity: Input should be greater than or equal to 0",
+   "node": "S1",
+   "severity": "error",
+   "stage": "structure"
+  },
+  {
+   "code": "no_upstream",
+   "field": null,
+   "lane": null,
+   "message": "node 'W1' (warehouse) has no upstream lane",
+   "node": "W1",
+   "severity": "error",
+   "stage": "completeness"
+  },
+  {
+   "code": "no_downstream",
+   "field": null,
+   "lane": null,
+   "message": "node 'M1' has no outbound lane: nothing it holds or makes can reach a customer",
+   "node": "M1",
+   "severity": "warning",
+   "stage": null
+  },
+  {
+   "code": "single_source",
+   "field": null,
+   "lane": null,
+   "message": "manufacturer 'M1' has a single supplier: an outage there starves everything downstream",
+   "node": "M1",
+   "severity": "warning",
+   "stage": null
+  },
+  {
+   "code": "no_supply_path",
+   "field": null,
+   "lane": null,
+   "message": "node 'D1' cannot be reached from any supplier and will never receive stock",
+   "node": "D1",
+   "severity": "warning",
+   "stage": null
+  },
+  {
+   "code": "no_supply_path",
+   "field": null,
+   "lane": null,
+   "message": "node 'D2' cannot be reached from any supplier and will never receive stock",
+   "node": "D2",
+   "severity": "warning",
+   "stage": null
+  },
+  {
+   "code": "no_supply_path",
+   "field": null,
+   "lane": null,
+   "message": "node 'R1' cannot be reached from any supplier and will never receive stock",
+   "node": "R1",
+   "severity": "warning",
+   "stage": null
+  },
+  {
+   "code": "no_supply_path",
+   "field": null,
+   "lane": null,
+   "message": "node 'R2' cannot be reached from any supplier and will never receive stock",
+   "node": "R2",
+   "severity": "warning",
+   "stage": null
+  },
+  {
+   "code": "no_supply_path",
+   "field": null,
+   "lane": null,
+   "message": "node 'R3' cannot be reached from any supplier and will never receive stock",
+   "node": "R3",
+   "severity": "warning",
+   "stage": null
+  },
+  {
+   "code": "no_supply_path",
+   "field": null,
+   "lane": null,
+   "message": "node 'R4' cannot be reached from any supplier and will never receive stock",
+   "node": "R4",
+   "severity": "warning",
+   "stage": null
+  }
+ ],
+ "ready": false
+}

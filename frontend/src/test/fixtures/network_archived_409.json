@@ -1,0 +1,7 @@
+{
+ "detail": {
+  "errors": [
+   "network 'Has history' is archived: it can no longer be edited or simulated; its simulation history remains available"
+  ]
+ }
+}

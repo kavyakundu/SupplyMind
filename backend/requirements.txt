@@ -1,0 +1,8 @@
+# Top-level runtime and test dependencies, pinned to the versions the test suite was run with (Python 3.14).
+# Transitive dependencies (starlette, anyio, ...) are resolved by pip.
+fastapi==0.163.0
+uvicorn==0.54.0
+SQLAlchemy==2.1.8
+pydantic==2.14.3
+httpx==0.28.1
+pytest==9.2.0

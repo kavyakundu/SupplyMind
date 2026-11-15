@@ -1,0 +1,28 @@
+# Normalise line endings so Windows and Linux checkouts (and CI) see identical files.
+* text=auto eol=lf
+*.json text eol=lf
+*.png binary
+
+# Frozen result files. Their exact bytes are pinned by raw-byte SHA-256 digests in backend/tests, so no line-ending conversion may touch them.
+# `-text` switches conversion off for exactly these paths (the rules above would rewrite CRLF to LF on `git add` and on every checkout).
+# Listed one by one on purpose: no glob, so a new JSON file is never exempted by accident (a new frozen file needs its own line).
+/docs/benchmark_results_v1.0.0.json -text
+/docs/benchmark_results_v1.0.0.metrics-v2.json -text
+/docs/concentration_study_v1.2_seeds9000.json -text
+/docs/intent_sensitivity_study_v1.2_seeds12000.json -text
+/docs/intent_study_v1.2_seeds11000.json -text
+/docs/learning_validation_stageA_v1.2_seeds15000.json -text
+/docs/ms_benchmark_development_draft5-superseded.json -text
+/docs/ms_benchmark_development_v1.0.0.json -text
+/docs/ms_benchmark_development_v1.1.0.json -text
+/docs/ms_benchmark_development_v1.2.0.json -text
+/docs/ms_benchmark_validation_v1.0.0.json -text
+/docs/ms_benchmark_validation_v1.1.0.json -text
+/docs/ms_benchmark_validation_v1.2.0.json -text
+/docs/policy_experiments_development.json -text
+/docs/policy_experiments_development.run1-superseded.json -text
+/docs/policy_experiments_development.run2-superseded.json -text
+/docs/policy_experiments_v1.0.0.json -text
+/docs/recovery_calibration_study_v1.2_seeds13000.json -text
+/docs/recovery_horizon_study_v1.2_seeds14000.json -text
+/docs/recovery_study_v1.2_seeds10000.json -text

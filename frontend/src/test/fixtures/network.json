@@ -1,0 +1,199 @@
+{
+ "archived": false,
+ "archived_at": null,
+ "created_at": "2026-01-01T00:00:00",
+ "description": "2 suppliers (primary + backup), 1 factory, 1 warehouse, 2 distributors, 4 retailers.",
+ "id": 1,
+ "issues": [],
+ "lanes": [
+  {
+   "lead_time": 3,
+   "source": "S1",
+   "target": "M1",
+   "unit_cost": 0.5
+  },
+  {
+   "lead_time": 5,
+   "source": "S2",
+   "target": "M1",
+   "unit_cost": 0.8
+  },
+  {
+   "lead_time": 2,
+   "source": "M1",
+   "target": "W1",
+   "unit_cost": 0.4
+  },
+  {
+   "lead_time": 2,
+   "source": "W1",
+   "target": "D1",
+   "unit_cost": 0.4
+  },
+  {
+   "lead_time": 2,
+   "source": "W1",
+   "target": "D2",
+   "unit_cost": 0.4
+  },
+  {
+   "lead_time": 1,
+   "source": "D1",
+   "target": "R1",
+   "unit_cost": 0.3
+  },
+  {
+   "lead_time": 1,
+   "source": "D1",
+   "target": "R2",
+   "unit_cost": 0.3
+  },
+  {
+   "lead_time": 1,
+   "source": "D2",
+   "target": "R3",
+   "unit_cost": 0.3
+  },
+  {
+   "lead_time": 1,
+   "source": "D2",
+   "target": "R4",
+   "unit_cost": 0.3
+  }
+ ],
+ "legacy_engine_warnings": [
+  {
+   "buyers": [
+    "M1"
+   ],
+   "code": "legacy_parallel_nodes",
+   "message": "legacy engine: 2 parallel supplier nodes (S1, S2) can supply M1. The legacy engine sends every order of a buyer to a single best-ranked source (ties go to the lowest node key) and ignores its capacity, so these nodes are not used together and the chain is limited by one of them. Use the agent engine for networks with parallel nodes.",
+   "nodes": [
+    "S1",
+    "S2"
+   ],
+   "tier": "supplier"
+  }
+ ],
+ "name": "Four-tier consumer goods chain",
+ "nodes": [
+  {
+   "advertised_reliability": 0.95,
+   "capacity": 200,
+   "key": "S1",
+   "name": "PrimeParts Co",
+   "reliability": 0.95,
+   "type": "supplier",
+   "unit_cost": 10
+  },
+  {
+   "advertised_reliability": 0.9,
+   "capacity": 200,
+   "key": "S2",
+   "name": "BackupSource Ltd",
+   "reliability": 0.9,
+   "type": "supplier",
+   "unit_cost": 12
+  },
+  {
+   "capacity": 150,
+   "holding_cost": 0.2,
+   "initial_inventory": 300,
+   "key": "M1",
+   "name": "Central Factory",
+   "order_up_to": 600,
+   "reorder_point": 300,
+   "storage_capacity": 1500,
+   "type": "manufacturer"
+  },
+  {
+   "capacity": 300,
+   "holding_cost": 0.1,
+   "initial_inventory": 400,
+   "key": "W1",
+   "name": "Main Warehouse",
+   "order_up_to": 550,
+   "reorder_point": 250,
+   "storage_capacity": 1200,
+   "type": "warehouse"
+  },
+  {
+   "capacity": 200,
+   "holding_cost": 0.15,
+   "initial_inventory": 150,
+   "key": "D1",
+   "name": "North Distributor",
+   "order_up_to": 250,
+   "reorder_point": 100,
+   "storage_capacity": 600,
+   "type": "distributor"
+  },
+  {
+   "capacity": 200,
+   "holding_cost": 0.15,
+   "initial_inventory": 150,
+   "key": "D2",
+   "name": "South Distributor",
+   "order_up_to": 250,
+   "reorder_point": 100,
+   "storage_capacity": 600,
+   "type": "distributor"
+  },
+  {
+   "demand_mean": 18,
+   "holding_cost": 0.3,
+   "initial_inventory": 60,
+   "key": "R1",
+   "name": "Store North-1",
+   "order_up_to": 100,
+   "reorder_point": 45,
+   "stockout_penalty": 10,
+   "storage_capacity": 300,
+   "type": "retailer",
+   "unit_price": 30
+  },
+  {
+   "demand_mean": 18,
+   "holding_cost": 0.3,
+   "initial_inventory": 60,
+   "key": "R2",
+   "name": "Store North-2",
+   "order_up_to": 100,
+   "reorder_point": 45,
+   "stockout_penalty": 10,
+   "storage_capacity": 300,
+   "type": "retailer",
+   "unit_price": 30
+  },
+  {
+   "demand_mean": 18,
+   "holding_cost": 0.3,
+   "initial_inventory": 60,
+   "key": "R3",
+   "name": "Store South-1",
+   "order_up_to": 100,
+   "reorder_point": 45,
+   "stockout_penalty": 10,
+   "storage_capacity": 300,
+   "type": "retailer",
+   "unit_price": 30
+  },
+  {
+   "demand_mean": 18,
+   "holding_cost": 0.3,
+   "initial_inventory": 60,
+   "key": "R4",
+   "name": "Store South-2",
+   "order_up_to": 100,
+   "reorder_point": 45,
+   "stockout_penalty": 10,
+   "storage_capacity": 300,
+   "type": "retailer",
+   "unit_price": 30
+  }
+ ],
+ "ready": true,
+ "run_count": 0,
+ "scenario_count": 0,
+ "updated_at": "2026-01-01T00:00:00"
+}

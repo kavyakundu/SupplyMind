@@ -1,0 +1,505 @@
+{
+ "rows": [
+  {
+   "delta_vs_first": {
+    "avg_inventory": 0.0,
+    "fill_rate": 0.0,
+    "gross_profit": 0.0,
+    "lost_sales": 0,
+    "operating_cost": 0.0,
+    "operating_profit": 0.0,
+    "resilience": 0.0,
+    "stockout_days": 0,
+    "total_cost": 0.0
+   },
+   "disruptions": [
+    {
+     "duration": 15,
+     "magnitude": 1.0,
+     "ramp": 0,
+     "start": 10,
+     "target": "S1",
+     "type": "supplier_outage"
+    }
+   ],
+   "metrics": {
+    "avg_inventory": 959.6,
+    "fill_rate": 1.0,
+    "gross_profit": 55271.29,
+    "lost_sales": 0,
+    "operating_cost": 11977.6,
+    "operating_profit": 43293.69,
+    "resilience": 1.0,
+    "stockout_days": 0,
+    "total_cost": 44281.6
+   },
+   "network_hash": "54d64a2db9735100b32deb9fe189ea20",
+   "policy": {
+    "engine": "agent",
+    "expedite": true,
+    "learning": "observed",
+    "outage_signalling": "explicit",
+    "replenishment": "base_stock",
+    "rerouting": true,
+    "status_delay": 2
+   },
+   "run_id": 1,
+   "scenario": "Agent outage",
+   "seed": 7,
+   "timeseries": [
+    {
+     "day": 0,
+     "fill_rate": 1.0,
+     "inventory": 1179
+    },
+    {
+     "day": 1,
+     "fill_rate": 1.0,
+     "inventory": 1012
+    },
+    {
+     "day": 2,
+     "fill_rate": 1.0,
+     "inventory": 663
+    },
+    {
+     "day": 3,
+     "fill_rate": 1.0,
+     "inventory": 508
+    },
+    {
+     "day": 4,
+     "fill_rate": 1.0,
+     "inventory": 700
+    },
+    {
+     "day": 5,
+     "fill_rate": 1.0,
+     "inventory": 656
+    },
+    {
+     "day": 6,
+     "fill_rate": 1.0,
+     "inventory": 527
+    },
+    {
+     "day": 7,
+     "fill_rate": 1.0,
+     "inventory": 616
+    },
+    {
+     "day": 8,
+     "fill_rate": 1.0,
+     "inventory": 750
+    },
+    {
+     "day": 9,
+     "fill_rate": 1.0,
+     "inventory": 908
+    },
+    {
+     "day": 10,
+     "fill_rate": 1.0,
+     "inventory": 1186
+    },
+    {
+     "day": 11,
+     "fill_rate": 1.0,
+     "inventory": 1285
+    },
+    {
+     "day": 12,
+     "fill_rate": 1.0,
+     "inventory": 1363
+    },
+    {
+     "day": 13,
+     "fill_rate": 1.0,
+     "inventory": 1389
+    },
+    {
+     "day": 14,
+     "fill_rate": 1.0,
+     "inventory": 1382
+    },
+    {
+     "day": 15,
+     "fill_rate": 1.0,
+     "inventory": 1312
+    },
+    {
+     "day": 16,
+     "fill_rate": 1.0,
+     "inventory": 1270
+    },
+    {
+     "day": 17,
+     "fill_rate": 1.0,
+     "inventory": 1265
+    },
+    {
+     "day": 18,
+     "fill_rate": 1.0,
+     "inventory": 1324
+    },
+    {
+     "day": 19,
+     "fill_rate": 1.0,
+     "inventory": 1363
+    },
+    {
+     "day": 20,
+     "fill_rate": 1.0,
+     "inventory": 1200
+    },
+    {
+     "day": 21,
+     "fill_rate": 1.0,
+     "inventory": 1061
+    },
+    {
+     "day": 22,
+     "fill_rate": 1.0,
+     "inventory": 990
+    },
+    {
+     "day": 23,
+     "fill_rate": 1.0,
+     "inventory": 994
+    },
+    {
+     "day": 24,
+     "fill_rate": 1.0,
+     "inventory": 925
+    },
+    {
+     "day": 25,
+     "fill_rate": 1.0,
+     "inventory": 940
+    },
+    {
+     "day": 26,
+     "fill_rate": 1.0,
+     "inventory": 860
+    },
+    {
+     "day": 27,
+     "fill_rate": 1.0,
+     "inventory": 763
+    },
+    {
+     "day": 28,
+     "fill_rate": 1.0,
+     "inventory": 870
+    },
+    {
+     "day": 29,
+     "fill_rate": 1.0,
+     "inventory": 873
+    },
+    {
+     "day": 30,
+     "fill_rate": 1.0,
+     "inventory": 972
+    },
+    {
+     "day": 31,
+     "fill_rate": 1.0,
+     "inventory": 1008
+    },
+    {
+     "day": 32,
+     "fill_rate": 1.0,
+     "inventory": 1073
+    },
+    {
+     "day": 33,
+     "fill_rate": 1.0,
+     "inventory": 1033
+    },
+    {
+     "day": 34,
+     "fill_rate": 1.0,
+     "inventory": 845
+    },
+    {
+     "day": 35,
+     "fill_rate": 1.0,
+     "inventory": 802
+    },
+    {
+     "day": 36,
+     "fill_rate": 1.0,
+     "inventory": 682
+    },
+    {
+     "day": 37,
+     "fill_rate": 1.0,
+     "inventory": 677
+    },
+    {
+     "day": 38,
+     "fill_rate": 1.0,
+     "inventory": 602
+    },
+    {
+     "day": 39,
+     "fill_rate": 1.0,
+     "inventory": 557
+    }
+   ]
+  },
+  {
+   "delta_vs_first": {
+    "avg_inventory": 73.2,
+    "fill_rate": 0.0,
+    "gross_profit": 966.21,
+    "lost_sales": 0,
+    "operating_cost": 770.8,
+    "operating_profit": 195.41,
+    "resilience": 0.0,
+    "stockout_days": 0,
+    "total_cost": 2690.8
+   },
+   "disruptions": [
+    {
+     "duration": 15,
+     "magnitude": 1.0,
+     "ramp": 0,
+     "start": 10,
+     "target": "S1",
+     "type": "supplier_outage"
+    }
+   ],
+   "metrics": {
+    "avg_inventory": 1032.8,
+    "fill_rate": 1.0,
+    "gross_profit": 56237.5,
+    "lost_sales": 0,
+    "operating_cost": 12748.4,
+    "operating_profit": 43489.1,
+    "resilience": 1.0,
+    "stockout_days": 0,
+    "total_cost": 46972.4
+   },
+   "network_hash": "54d64a2db9735100b32deb9fe189ea20",
+   "policy": {
+    "engine": "agent",
+    "expedite": true,
+    "learning": "observed",
+    "outage_signalling": "explicit",
+    "replenishment": "base_stock",
+    "rerouting": true,
+    "status_delay": 2
+   },
+   "run_id": 4,
+   "scenario": "Agent outage seed 8",
+   "seed": 8,
+   "timeseries": [
+    {
+     "day": 0,
+     "fill_rate": 1.0,
+     "inventory": 1160
+    },
+    {
+     "day": 1,
+     "fill_rate": 1.0,
+     "inventory": 979
+    },
+    {
+     "day": 2,
+     "fill_rate": 1.0,
+     "inventory": 625
+    },
+    {
+     "day": 3,
+     "fill_rate": 1.0,
+     "inventory": 419
+    },
+    {
+     "day": 4,
+     "fill_rate": 1.0,
+     "inventory": 605
+    },
+    {
+     "day": 5,
+     "fill_rate": 1.0,
+     "inventory": 533
+    },
+    {
+     "day": 6,
+     "fill_rate": 1.0,
+     "inventory": 547
+    },
+    {
+     "day": 7,
+     "fill_rate": 1.0,
+     "inventory": 712
+    },
+    {
+     "day": 8,
+     "fill_rate": 1.0,
+     "inventory": 824
+    },
+    {
+     "day": 9,
+     "fill_rate": 1.0,
+     "inventory": 936
+    },
+    {
+     "day": 10,
+     "fill_rate": 1.0,
+     "inventory": 1027
+    },
+    {
+     "day": 11,
+     "fill_rate": 1.0,
+     "inventory": 1146
+    },
+    {
+     "day": 12,
+     "fill_rate": 1.0,
+     "inventory": 1302
+    },
+    {
+     "day": 13,
+     "fill_rate": 1.0,
+     "inventory": 1458
+    },
+    {
+     "day": 14,
+     "fill_rate": 1.0,
+     "inventory": 1452
+    },
+    {
+     "day": 15,
+     "fill_rate": 1.0,
+     "inventory": 1311
+    },
+    {
+     "day": 16,
+     "fill_rate": 1.0,
+     "inventory": 1250
+    },
+    {
+     "day": 17,
+     "fill_rate": 1.0,
+     "inventory": 1423
+    },
+    {
+     "day": 18,
+     "fill_rate": 1.0,
+     "inventory": 1485
+    },
+    {
+     "day": 19,
+     "fill_rate": 1.0,
+     "inventory": 1492
+    },
+    {
+     "day": 20,
+     "fill_rate": 1.0,
+     "inventory": 1642
+    },
+    {
+     "day": 21,
+     "fill_rate": 1.0,
+     "inventory": 1612
+    },
+    {
+     "day": 22,
+     "fill_rate": 1.0,
+     "inventory": 1356
+    },
+    {
+     "day": 23,
+     "fill_rate": 1.0,
+     "inventory": 1193
+    },
+    {
+     "day": 24,
+     "fill_rate": 1.0,
+     "inventory": 1130
+    },
+    {
+     "day": 25,
+     "fill_rate": 1.0,
+     "inventory": 1065
+    },
+    {
+     "day": 26,
+     "fill_rate": 1.0,
+     "inventory": 1056
+    },
+    {
+     "day": 27,
+     "fill_rate": 1.0,
+     "inventory": 1123
+    },
+    {
+     "day": 28,
+     "fill_rate": 1.0,
+     "inventory": 1025
+    },
+    {
+     "day": 29,
+     "fill_rate": 1.0,
+     "inventory": 867
+    },
+    {
+     "day": 30,
+     "fill_rate": 1.0,
+     "inventory": 864
+    },
+    {
+     "day": 31,
+     "fill_rate": 1.0,
+     "inventory": 845
+    },
+    {
+     "day": 32,
+     "fill_rate": 1.0,
+     "inventory": 866
+    },
+    {
+     "day": 33,
+     "fill_rate": 1.0,
+     "inventory": 909
+    },
+    {
+     "day": 34,
+     "fill_rate": 1.0,
+     "inventory": 956
+    },
+    {
+     "day": 35,
+     "fill_rate": 1.0,
+     "inventory": 935
+    },
+    {
+     "day": 36,
+     "fill_rate": 1.0,
+     "inventory": 819
+    },
+    {
+     "day": 37,
+     "fill_rate": 1.0,
+     "inventory": 790
+    },
+    {
+     "day": 38,
+     "fill_rate": 1.0,
+     "inventory": 836
+    },
+    {
+     "day": 39,
+     "fill_rate": 1.0,
+     "inventory": 738
+    }
+   ]
+  }
+ ],
+ "warnings": [
+  "runs use different seeds: differences include random demand/lateness noise, not just the scenario"
+ ]
+}

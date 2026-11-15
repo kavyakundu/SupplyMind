@@ -1,0 +1,17 @@
+{
+ "capacity": {
+  "default": 10000,
+  "maximum": 10000000,
+  "minimum": 1
+ },
+ "lead_time": {
+  "default": 2,
+  "maximum": 365,
+  "minimum": 1
+ },
+ "unit_cost": {
+  "default": 0.5,
+  "maximum": 1000000,
+  "minimum": 0
+ }
+}
