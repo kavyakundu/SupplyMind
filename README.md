@@ -159,7 +159,7 @@ See `docs/SIMULATION_ENGINE.md` for the design, what is implemented versus plann
 
 Frontend tests run against fixtures generated from the real API (`backend/tests/frontend_fixtures.py`); a backend test fails if the API drifts from them. Regenerate with `cd backend && python tests/frontend_fixtures.py`. See `docs/TECHNICAL_ARCHITECTURE.md` §9.
 
-**Verification status.** The suites above pass on Windows 11 with Python 3.14.6 and Node.js 22.14.0. Not yet verified: a first-time installation of the dependencies from the package registries, and running on Linux or macOS. The included GitHub Actions workflow targets Linux and has not yet been run.
+**Verification status.** The suites pass locally on Windows 11 with Python 3.14.6 and Node.js 22.14.0. GitHub Actions has also passed on Linux, including dependency installation, backend tests, frontend checks and build, and Playwright Chromium tests. macOS has not been verified.
 
 ## Continuous integration
 `.github/workflows/ci.yml` runs automatically on pull requests, on pushes to `main`/`master`, and on manual dispatch (Actions tab → CI → Run workflow):
