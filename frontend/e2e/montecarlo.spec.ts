@@ -79,7 +79,7 @@ test.describe("PC-08: Monte Carlo experiments", () => {
     await expect(progress).toBeVisible();
     await expect(c.getByText(/[1-9]\d* of 200 trials/).first()).toBeVisible({ timeout: 60_000 });      // at least one trial finished
     await c.getByRole("button", { name: /^Cancel batch/ }).click();
-    await expect(c.getByText("Cancelled", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+    await expect(c.getByRole("table", { name: "Monte Carlo batches" }).getByText("Cancelled", { exact: true }).first()).toBeVisible({ timeout: 30_000 });   // the BATCH badge (a trial row can read "Cancelled" while the batch is still stopping its running trials)
     const b = await latestBatch(request);
     expect(b.status).toBe("cancelled");
     expect(b.progress.completed).toBeGreaterThan(0);
